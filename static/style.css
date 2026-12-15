@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; background: #f2f5f4; color: #1d2b28; }
+header { background: #149777; color: #fff; padding: 14px 24px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 20px; }
+header .sub { opacity: .9; }
+main { max-width: 1500px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); min-width: 0; overflow-x: auto; }
+h2 { margin: 0 0 12px; font-size: 17px; color: #0f6e57; }
+h3 { margin: 18px 0 8px; font-size: 14px; color: #33524b; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 16px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 12.5px; color: #3d5751; }
+label.inline { flex-direction: row; align-items: center; gap: 6px; font-weight: 500; }
+input, select { font: inherit; padding: 6px 8px; border: 1px solid #c5d3cf; border-radius: 5px; background: #fff; min-width: 0; }
+input[type=checkbox] { padding: 0; }
+.checks { display: flex; flex-direction: column; gap: 4px; }
+.filter-box { border: 1px solid #dde7e4; border-radius: 6px; padding: 8px 10px; align-self: stretch; }
+.filter-box .title { font-weight: 600; font-size: 12.5px; color: #3d5751; margin-bottom: 4px; }
+.filter-box .opts { display: flex; flex-wrap: wrap; gap: 2px 12px; max-height: 130px; overflow: auto; }
+.range { display: flex; gap: 6px; }
+.range input { width: 50%; }
+button, a.button { font: inherit; padding: 7px 14px; border: 1px solid #149777; color: #0f6e57; background: #fff; border-radius: 5px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+button:hover, a.button:hover { background: #e7f5f1; }
+button.primary { background: #149777; color: #fff; }
+button.primary:hover { background: #0f7d62; }
+button.small, a.button.small { padding: 3px 8px; font-size: 12px; }
+button.danger { border-color: #c0392b; color: #c0392b; }
+button:disabled { opacity: .5; cursor: default; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick button { padding: 5px 9px; font-size: 12px; }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.actions.left { justify-content: flex-start; margin-top: 0; margin-bottom: 10px; }
+.actions.left input { min-width: 280px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 600; color: #33524b; margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6ecea; vertical-align: top; }
+th { background: #f5f8f7; font-size: 12.5px; position: sticky; top: 0; }
+.table-wrap { overflow: auto; max-height: 600px; border: 1px solid #e6ecea; border-radius: 6px; }
+table.ads td { font-size: 12.5px; }
+table.ads td:first-child { white-space: nowrap; }
+table.ads td.desc { min-width: 260px; max-width: 380px; white-space: pre-wrap; }
+table.ads td.desc .more { max-height: 4.4em; overflow: hidden; }
+table.ads td.desc .more.open { max-height: none; }
+table.ads td.phone { white-space: nowrap; font-weight: 600; }
+.jobs td .acts { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e3e8e7; }
+.badge.running, .badge.pausing { background: #d7f2e9; color: #0d6b54; }
+.badge.completed { background: #dce9fb; color: #1d4f91; }
+.badge.failed { background: #fbe0dd; color: #a12c1f; }
+.badge.interrupted, .badge.paused { background: #fdf0d2; color: #8a5a00; }
+.msg { font-size: 12px; color: #5d736e; max-width: 380px; }
+.progress { background: #e6ecea; border-radius: 4px; height: 6px; width: 130px; margin-top: 3px; overflow: hidden; }
+.progress div { background: #149777; height: 100%; }
+pre#log { background: #132420; color: #d6eee6; padding: 10px; border-radius: 6px; max-height: 320px; overflow: auto; font-size: 12px; white-space: pre-wrap; margin: 0; }
+.muted { color: #6c807b; font-weight: 400; font-size: 13px; }
+.error { background: #fbe0dd; color: #a12c1f; padding: 8px 12px; border-radius: 5px; margin-bottom: 10px; }
+.hidden { display: none; }
+.pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 10px; }
+tr.selected td { background: #eefaf6; }

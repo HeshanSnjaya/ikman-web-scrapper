@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ikman.lk Scraper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>ikman.lk Vehicle Scraper</h1>
+  <span class="sub">Search filters &rarr; human-paced scraping &rarr; SQLite / Excel. Interrupted jobs resume automatically.</span>
+</header>
+
+<main>
+  <section class="card" id="new-job">
+    <h2>1. New scrape job</h2>
+    <div id="meta-error" class="error hidden"></div>
+    <div class="grid">
+      <label>Job name <input id="f-name" placeholder="optional, e.g. Toyota Yaris December"></label>
+      <label>Category <select id="f-category"></select></label>
+      <label>Location <select id="f-location"></select></label>
+      <label>Keyword search <input id="f-query" placeholder="e.g. vitz"></label>
+      <label>Sort by <select id="f-sort"></select></label>
+      <label>Poster <select id="f-poster"></select></label>
+      <label>Ad type <select id="f-adtype"><option value="">Any</option></select></label>
+      <div class="checks">
+        <label class="inline"><input type="checkbox" id="f-urgent"> Urgent ads only</label>
+        <label class="inline"><input type="checkbox" id="f-featured"> Featured members only</label>
+      </div>
+    </div>
+
+    <h3>Refine search <span id="meta-loading" class="muted hidden">loading filters from ikman.lk...</span></h3>
+    <div id="dynamic-filters" class="grid"></div>
+
+    <h3>Date added (ad posted date, Sri Lanka time)</h3>
+    <div class="grid">
+      <label>Start date <input type="date" id="f-start"></label>
+      <label>End date <input type="date" id="f-end"></label>
+      <div class="quick">
+        <button type="button" data-days="0">Today</button>
+        <button type="button" data-days="1">Yesterday+Today</button>
+        <button type="button" data-days="6">Last 7 days</button>
+        <button type="button" data-days="29">Last 30 days</button>
+        <button type="button" data-days="-1">Any date</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>Advanced / scraping behaviour</summary>
+      <div class="grid">
+        <label>Engine
+          <select id="f-engine">
+            <option value="http">Fast (HTTP, browser-like requests)</option>
+            <option value="browser">Real browser (Edge/Chrome, clicks "show phone number")</option>
+          </select>
+        </label>
+        <label class="inline"><input type="checkbox" id="f-showbrowser"> Show browser window (real browser mode)</label>
+        <label>Delay between pages, min seconds <input type="number" id="f-dmin" value="3" min="0" step="0.5"></label>
+        <label>Delay between pages, max seconds <input type="number" id="f-dmax" value="8" min="0" step="0.5"></label>
+        <label>Max result pages (0 = no limit) <input type="number" id="f-maxpages" value="0" min="0"></label>
+        <label>Max ads to save (0 = no limit) <input type="number" id="f-maxads" value="0" min="0"></label>
+        <label class="inline"><input type="checkbox" id="f-top" checked> Include promoted / top ads</label>
+        <label class="inline"><input type="checkbox" id="f-rescrape"> Re-scrape ads already in the database</label>
+      </div>
+    </details>
+
+    <div class="actions">
+      <span id="match-count" class="muted"></span>
+      <button type="button" id="btn-count">Check matching ads</button>
+      <button type="button" id="btn-preview">Open this search on ikman.lk</button>
+      <button type="button" id="btn-create-only">Save job (don't start)</button>
+      <button type="button" id="btn-start" class="primary">Start scraping</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Jobs</h2>
+    <table class="jobs">
+      <thead><tr><th>#</th><th>Name</th><th>Status</th><th>Progress</th><th>Saved</th><th>Skipped</th><th>Failed</th><th>Actions</th></tr></thead>
+      <tbody id="jobs-body"><tr><td colspan="8" class="muted">No jobs yet</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. Results <span id="results-title" class="muted">(all jobs)</span></h2>
+    <div class="actions left">
+      <select id="r-job"><option value="">All scraped ads</option></select>
+      <input id="r-search" placeholder="Search title, brand, phone, location...">
+      <a id="r-xlsx" class="button" href="/api/export?format=xlsx">Download Excel</a>
+      <a id="r-csv" class="button" href="/api/export?format=csv">Download CSV</a>
+      <span id="r-total" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="ads">
+        <thead><tr><th>Posted</th><th>Ad</th><th>Price</th><th>Brand</th><th>Model</th><th>Trim</th><th>Year</th>
+          <th>Condition</th><th>Transmission</th><th>Body</th><th>Fuel</th><th>Engine</th><th>Mileage</th>
+          <th>Location</th><th>Seller</th><th>Phone(s)</th><th>Description</th></tr></thead>
+        <tbody id="ads-body"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button type="button" id="r-prev">&laquo; Prev</button>
+      <span id="r-page"></span>
+      <button type="button" id="r-next">Next &raquo;</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Live log <span id="log-title" class="muted">(select a job)</span></h2>
+    <pre id="log"></pre>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
